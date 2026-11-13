@@ -42,7 +42,7 @@ public class TeleOp extends LinearOpMode {
             double loopMiliseconds = loopTimer.milliseconds();
             loopTimer.reset();
             robot.turret.calcTurretTarget(
-                    AimCalculator.calcRawTargetYaw(robot.follower.pose()),
+                    robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                     robot.follower.pose().heading()
             );
 

@@ -35,6 +35,13 @@ public class AimCalculator {
         return Math.tan(MAX_SHOOTING_ANGLE) * Math.abs(x-TARGET_X) + LEFT_TARGET_Y;
     }
 
+    public void updateTargetPosition(double newTargetX, double newRightTargetY) {
+        this.TARGET_X = newTargetX;
+        this.RIGHT_TARGET_Y = newRightTargetY;
+        this.HIVE_LEG_X = newTargetX - 10.5;
+        this.LEFT_TARGET_Y = newRightTargetY + 31.5;
+    }
+
     /**
     From the driver's POV, the angle that the turret should be pointing at. Not subtracted from
     the heading of the robot yet. The set values are meant to predict roughly where it needs to

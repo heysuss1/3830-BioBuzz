@@ -6,6 +6,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -13,6 +14,7 @@ import org.firstinspires.ftc.teamcode.commands.Fire;
 
 
 @Autonomous(name = "1 tip + 4 balls")
+@Disabled
 public class OneTip4Balls extends LinearOpMode {
     enum PathState{
         START,
@@ -104,11 +106,10 @@ public class OneTip4Balls extends LinearOpMode {
             robot.follower.setPose(start);
             Robot.autoHasRan = true;
             timer = new Timer();
-            waitForStart();
+            robot.turret.lockTurret = true;
+        waitForStart();
             while (opModeIsActive()){
 
-
-                robot.follower.update();
                 fire.update();
                 pathUpdate();
                 telemetry.addData("Auto State", state);
@@ -117,6 +118,14 @@ public class OneTip4Balls extends LinearOpMode {
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.update();
+                robot.flywheel.setTargetRPM(robot.shotCalc.getRPM());
+                robot.turret.calcTurretTarget(
+                        robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
+                        robot.follower.pose().heading()
+                );
+                robot.hood.setPitchTarget(0.0);
+                Robot.setTeleOpStartPose(robot.follower.pose());
+
                 robot.update();
             }
             Robot.setTeleOpStartPose(robot.follower.pose());

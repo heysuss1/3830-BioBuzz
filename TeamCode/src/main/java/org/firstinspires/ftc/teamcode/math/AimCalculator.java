@@ -7,26 +7,22 @@ package org.firstinspires.ftc.teamcode.math;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 
-import org.firstinspires.ftc.teamcode.FieldConstants;
-import org.firstinspires.ftc.teamcode.Robot;
-
 //For turret
 public class AimCalculator {
     private static final double FIELD_LENGTH = 141.5;
-    private double TARGET_X;
-    private double HIVE_LEG_X;
-    private double RIGHT_TARGET_Y;
-    private double LEFT_TARGET_Y;
+    private double HIVE_LEG_X = 47.2;
+    private double TARGET_X = 57.7;
+    private double RIGHT_TARGET_Y = 55.0;
+    private double LEFT_TARGET_Y = FIELD_LENGTH-RIGHT_TARGET_Y;
     private static final double MAX_SHOOTING_ANGLE = 0.3;
     //radians from y=0 to the line where we can start to shoot, should be small as possible
 
     public AimCalculator() {
-        this.TARGET_X = 57.7;
-        this.HIVE_LEG_X = 47.2;
-        this.RIGHT_TARGET_Y = 55.0;
-        this.LEFT_TARGET_Y = FIELD_LENGTH - RIGHT_TARGET_Y;
+        HIVE_LEG_X = 47.2;
+        TARGET_X = 57.7;
+        RIGHT_TARGET_Y = 55.0;
+        LEFT_TARGET_Y = FIELD_LENGTH - RIGHT_TARGET_Y;
     }
-
     public double RIGHT_HIVE_AIM_BOUNDARY(double x) {
         return -Math.tan(MAX_SHOOTING_ANGLE) * Math.abs(x-TARGET_X) + RIGHT_TARGET_Y;
     }
@@ -38,23 +34,20 @@ public class AimCalculator {
     public void updateTargetPosition(double newTargetX, double newRightTargetY) {
         this.TARGET_X = newTargetX;
         this.RIGHT_TARGET_Y = newRightTargetY;
-        this.HIVE_LEG_X = newTargetX - 10.5;
         this.LEFT_TARGET_Y = newRightTargetY + 31.5;
+        this.HIVE_LEG_X = newTargetX - 10.5;
+
     }
 
     /**
-    From the driver's POV, the angle that the turret should be pointing at. Not subtracted from
-    the heading of the robot yet. The set values are meant to predict roughly where it needs to
-    point without wasting computing power pointing at the goal when we can't shoot there.
+     From the driver's POV, the angle that the turret should be pointing at. Not subtracted from
+     the heading of the robot yet. The set values are meant to predict roughly where it needs to
+     point without wasting computing power pointing at the goal when we can't shoot there.
      Reference here: ≈≈
      **/
     public Double calcRawTargetYaw(Pose pose) {
         double x = pose.x();
         double y = pose.y();
-//        double targetX = (team == Robot.Team.RED) ? FieldConstants.BOTTOM_RED_HIVE_POS.x() : FieldConstants.BOTTOM_BLUE_HIVE_POS.x();
-//        double topTargetY = (team == Robot.Team.RED) ? FieldConstants.TOP_RED_HIVE_POS.y() : FieldConstants.TOP_BLUE_HIVE_POS.y();
-//        double bottomTargetY = (team == Robot.Team.RED) ? FieldConstants.BOTTOM_RED_HIVE_POS.y() : FieldConstants.BOTTOM_BLUE_HIVE_POS.y();
-//
 
         if (y < RIGHT_HIVE_AIM_BOUNDARY(x)) { //in the aim @ right hive zone
             //aim towards right hive target

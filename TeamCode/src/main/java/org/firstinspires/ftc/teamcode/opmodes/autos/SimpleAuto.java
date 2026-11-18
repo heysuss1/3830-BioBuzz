@@ -6,6 +6,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -13,6 +14,7 @@ import org.firstinspires.ftc.teamcode.commands.Fire;
 
 
 @Autonomous(name = "Simple Auto")
+@Disabled
 public class SimpleAuto extends LinearOpMode {
     Robot robot;
 
@@ -44,6 +46,7 @@ public class SimpleAuto extends LinearOpMode {
         switch(state){
             case START:
                 //code to shoot;
+
                 fire.start();
                 setState(State.SHOOTING);
                 break;
@@ -83,6 +86,11 @@ public class SimpleAuto extends LinearOpMode {
             telemetry.addData("Position", robot.follower.pose());
             telemetry.update();
             robot.update();
+            robot.flywheel.setTargetRPM(3350.0);
+            robot.hood.setPitchTarget(0.0);
+            robot.turret.lockTurret = true;
+            Robot.setTeleOpStartPose(robot.follower.pose());
+
         }
         Robot.setTeleOpStartPose(robot.follower.pose());
     }

@@ -27,18 +27,26 @@ public class TeleOp extends LinearOpMode {
     ElapsedTime loopTimer = new ElapsedTime();
     //Placeholder before runner is created:
     Fire fire;
+    boolean autoShoot = true;
+    Double targetRPM = 3350.0;
     public static double kP, kI, kD, kF;
     public static double hive_x = 57.6;
     public static double hive_y = 51.8;
+    Pose resetPose = new Pose(6.2, 8.2, Math.toRadians(90));
     public void runOpMode() {
         robot = new Robot(hardwareMap, telemetry);
         fire = new Fire(robot);
         kP = 0.5;
 
         Robot.Team team = Robot.Team.RED;
-        robot.startFromTeleop();
+
         robot.implementManualBulkReads();
-        robot.follower.setPose(new Pose(52.8, 8.2, Math.toRadians(90))); //blue starting pose
+        if (Robot.autoHasRan){
+            robot.startFromTeleop();
+            Robot.autoHasRan = false;
+        } else {
+            robot.follower.setPose(new Pose(52.8, 8.2, Math.toRadians(90))); //blue starting pose
+        }
 //        robot.follower.setPose(new Pose(53, 8.2, Math.toRadians(90)));
         waitForStart();
         while (opModeIsActive()) {
@@ -54,13 +62,20 @@ public class TeleOp extends LinearOpMode {
             robot.setRobotCentricDriving(gamepad1); //robot centric for now, can be field
 
 
-            if (gamepad2.dpadUpWasPressed()){
+
+            if (gamepad2.squareWasPressed()){
+                autoShoot = !autoShoot;
+            }
+            if (gamepad1.dpadDownWasPressed()){
+                robot.follower.setPose(resetPose);
+            }
+            if (gamepad2.dpadRightWasPressed()){
                 robot.turret.lockedTurretTarget += Math.toRadians(5);
             }
-            if (gamepad2.dpadUpWasPressed()){
+            if (gamepad2.dpadLeftWasPressed()){
                 robot.turret.lockedTurretTarget -= Math.toRadians(5);
             }
-            if (gamepad2.rightBumperWasPressed()){
+            if (gamepad2.leftBumperWasPressed()){
                 robot.turret.lockTurret = !robot.turret.lockTurret;
             }
             if (gamepad1.rightBumperWasPressed()){
@@ -71,8 +86,15 @@ public class TeleOp extends LinearOpMode {
                 robot.transfer.setHoldMode();
             }
 
+
             if (gamepad1.rightTriggerWasPressed()){
                 fire.start();
+            }
+            if (gamepad2.dpadDownWasPressed()){
+                targetRPM -= 100;
+            }
+            if (gamepad2.dpadUpWasPressed()){
+                targetRPM += 100;
             }
 
             //WHen back button is pressed, swap the team ur on
@@ -81,26 +103,49 @@ public class TeleOp extends LinearOpMode {
             }
 
             //When dpad up is pressed, turns always have shooter on/off
-            if (gamepad1.dpadUpWasPressed()){
+            if (gamepad2.triangleWasPressed()){
                 robot.flywheel.setAlwaysShoot(!robot.flywheel.getAlwaysShoot());
             }
+
+            //When dpad down is pressed, reset the target pos of the right goal
+            //to where the robot is currently sitting
+//            if (gamepad1.dpadDownWasPressed()) {
+//                robot.aimCalc.updateTargetPosition(
+//                        robot.follower.pose().x(),
+//                        robot.follower.pose().y()
+//                );
+//            }
 
 
             //ShotCalc update adjusts the RPM necessary to get into the goal
             robot.shotCalc.update(robot.follower.pose(), robot.getTeam(),
                     Vector.pedroVelocityToVector(robot.follower.velocity()));
+            if (autoShoot){
+                robot.flywheel.setTargetRPM(robot.shotCalc.getRPM());
+                robot.hood.setPitchTarget(robot.shotCalc.getPitch());
+            } else {
+                robot.flywheel.setTargetRPM(targetRPM);
+                robot.hood.setPitchTarget(0.0);
+            }
 //            robot.flywheel.setTargetRPM(robot.shotCalc.getRPM());
-            robot.flywheel.setTargetRPM(robot.shotCalc.getRPM());
 //            robot.flywheel.setTargetRPM(0.0);
 
-            robot.hood.setPitchTarget(robot.shotCalc.getPitch());
             fire.update();
             robot.update();
             robot.setTeam(team);
             telemetry.addData("Time", "%.2f", loopMiliseconds);
-            telemetry.addData("pose", robot.follower.pose());
+            telemetry.addData("x", robot.follower.pose().x());
+            telemetry.addData("y", robot.follower.pose().y());
+            telemetry.addData("heading", Math.toDegrees(robot.follower.pose().heading()));
+
             telemetry.addData("distance to goal", robot.shotCalc.getDistance());
-            telemetry.addData("target rpm", robot.shotCalc.getRPM());
+            if (autoShoot){
+                telemetry.addData("target rpm", robot.shotCalc.getRPM());
+            } else {
+                telemetry.addData("target rpm", targetRPM);
+            }
+            telemetry.addData("is turret locked", robot.turret.lockTurret);
+            telemetry.addData("auto shoot", autoShoot);
             telemetry.addData("current rpm of the robot", robot.flywheel.getRPM());
             if (robot.turret.getTurretTarget() != null){
                 telemetry.addData("turret target", robot.turret.getTurretTarget() * (180.0/Math.PI));

@@ -33,22 +33,22 @@ public class OneTipRepeated extends LinearOpMode{
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
 
-        private final Pose start = poseFactory.of(56.1732, 7.4964, 180);
-        private final Pose loadingZonePoint = poseFactory.of(8.7642, 7.7186, 180);
-        private final Pose start_2 = poseFactory.of(56.648, 7.6757, 179.9487);
-        private final Pose parkPoint = poseFactory.of(9.0308, 92.9344, -89.652);
-        private final Pose parkPointControl = poseFactory.of(9.4716, 20.3571, 0);
+        private final Pose start = poseFactory.of(52.8, 8.2, 90);
+        private final Pose loadingZonePoint = poseFactory.of(9.52, 7.68, 180);
+//        private final Pose start_2 = poseFactory.of(56.648, 7.6757, 179.9487);
+            private final Pose parkPoint = poseFactory.of(9.63, 92.54, 90);
+        private final Pose parkPointControl = poseFactory.of(9.4716, 20.3571, 90);
 
         public Path toLoadingZone() {
-            return Paths.line(start, loadingZonePoint).linear(start, loadingZonePoint);
+            return Paths.line(start, loadingZonePoint).linear(start, loadingZonePoint,0.4);
         }
 
         public Path backToShoot() {
-            return Paths.line(loadingZonePoint, start).reverseTangent();
+            return Paths.line(loadingZonePoint, start).linear(loadingZonePoint, start, 0.6);
         }
 
         public Path toPark() {
-            return Paths.curve(start, parkPointControl, parkPoint).reverseTangent();
+            return Paths.curve(start, parkPointControl, parkPoint).constant(90);
         }
         public void setState(PathState state){
             this.state = state;
@@ -101,13 +101,13 @@ public class OneTipRepeated extends LinearOpMode{
             robot = new Robot(hardwareMap, telemetry);
             fire = new Fire(robot);
             robot.follower.setPose(start);
+
             Robot.autoHasRan = true;
             timer = new Timer();
             waitForStart();
             while (opModeIsActive()){
 
 
-                robot.follower.update();
                 fire.update();
                 pathUpdate();
                 telemetry.addData("Auto State", state);
@@ -116,6 +116,13 @@ public class OneTipRepeated extends LinearOpMode{
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.update();
+                robot.flywheel.setTargetRPM(3470.0);
+                robot.turret.calcTurretTarget(
+                        robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
+                        robot.follower.pose().heading()
+                );
+                robot.hood.setPitchTarget(0.0);
+                Robot.setTeleOpStartPose(robot.follower.pose());
                 robot.update();
             }
             Robot.setTeleOpStartPose(robot.follower.pose());

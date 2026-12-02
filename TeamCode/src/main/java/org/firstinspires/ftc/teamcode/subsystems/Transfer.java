@@ -14,6 +14,12 @@ public class Transfer {
     private Servo raiseIntakeR;
     private Servo rampRight;
     private Servo rampLeft;
+    private Servo blockGate;
+    private Servo flowerMech;
+    double flowerMechDownPosition;
+    double flowerMechIntakePosition;
+    double blockPosition;
+    double openPosition;
     private double intakeLeftUpPosition;
     private double intakeRightUpPosition;
     private double intakeLeftDownPosition;
@@ -94,6 +100,18 @@ public class Transfer {
                  transfer.setPower(INTAKE_SPEED);
                  break;
         }
+    }
+    public void setOpenBlockGatePosition(){
+        blockGate.setPosition(openPosition);
+    }
+    public void setCloseBlockGatePosition(){
+        blockGate.setPosition(blockPosition);
+    }
+    public void setFlowerMechDownPosition(){
+        flowerMech.setPosition(flowerMechDownPosition);
+    }
+    public void setFlowerMechIntakePosition(){
+        flowerMech.setPosition(flowerMechIntakePosition);
     }
     public void setHoldMode(){
         setTransferState(TransferStates.HOLD);

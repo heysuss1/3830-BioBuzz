@@ -29,6 +29,7 @@ public class Robot {
     public final Turret turret;
     public final Transfer transfer;
     public final Follower follower;
+
     public AimCalculator aimCalc;
     public double speed = 0.8;
     public enum Team {RED, BLUE}

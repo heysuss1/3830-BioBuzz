@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.subsystems.TurretServo;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class Robot {
     List<LynxModule> allHubs;
     public final Hood hood;
     public final Flywheel flywheel;
-    public final Turret turret;
+    public final TurretServo turret;
     public final Transfer transfer;
     public final Follower follower;
 
@@ -46,7 +47,8 @@ public class Robot {
         hood = new Hood(hwMap, telemetry);
         flywheel = new Flywheel(hwMap);
         aimCalc = new AimCalculator();
-        turret = new Turret(hwMap, telemetry);
+        turret = new TurretServo(hwMap, telemetry);
+
         transfer = new Transfer(hwMap);
         allHubs = hwMap.getAll(LynxModule.class);
         shotCalc = new ShotCalculator();

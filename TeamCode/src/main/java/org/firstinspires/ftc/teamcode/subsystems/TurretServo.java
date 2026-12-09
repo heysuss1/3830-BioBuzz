@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -10,6 +11,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.controllers.PIDFF;
 import org.firstinspires.ftc.teamcode.controllers.PidfController;
 import org.firstinspires.ftc.teamcode.math.AimCalculator;
 
@@ -18,7 +20,9 @@ public class TurretServo {
     private Telemetry telemetry;
     private CRServo primaryServo;
     private CRServo secondaryServo;
-    private PidfController turretController;
+    private PIDFF turretController;
+    private double lastTime;
+    Timer timer;
     private static double encoderOffset = 0.0; //in radians;
     DcMotorEx encoder;
     private Double turretTarget = null;
@@ -28,7 +32,7 @@ public class TurretServo {
     private static final class TurretParams {
 //        private static final double KP = 0.001, KI = 0.0, KD = 0.05, KF = 0.0, I_ZONE = 0.0;
         private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0;
-        private static final double GEAR_RATIO = 32.0/120.0, TICKS_PER_REVOLUTION = 8192;
+        private static final double GEAR_RATIO = 1/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
         private static final double TOLERANCE = 0.0261799; //(1.5 degrees in radians)
         //private static final double
         private static final double MAX_TURRET_ROTATION = Math.PI / 4.0; //in each direction, in radians
@@ -36,7 +40,7 @@ public class TurretServo {
     }
 
     public void setPIDFCoefficients(double kP, double kI, double kD){
-        turretController.setPidCoefficients(kP, kI, kD);
+        turretController.setCoefficients(kP, kI, kD, 0.0, 0.0, 0.0, 0.0);
     }
     public TurretServo(HardwareMap hwMap, Telemetry telemetry) {
         this.hwMap = hwMap;
@@ -47,12 +51,16 @@ public class TurretServo {
 
         encoder = hwMap.get(DcMotorEx.class, "turretEncoder");
         encoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        encoderOffset = encoder.getCurrentPosition();
+
+        if (!Robot.autoHasRan){
+            encoderOffset = encoder.getCurrentPosition();
+        }
+
 
         primaryServo.setDirection(DcMotorSimple.Direction.FORWARD);
         secondaryServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        turretController = new PidfController(TurretParams.KP, TurretParams.KI, TurretParams.KD, TurretParams.KF, TurretParams.I_ZONE);
+        turretController = new PIDFF(TurretParams.KP, TurretParams.KI, TurretParams.KD, 0.0, 0.0, 0.0, 0.0);
 
         turretLayer = 0;
     }
@@ -84,8 +92,11 @@ public class TurretServo {
     }
 
     public void update() {
+        double currentTime = timer.seconds();
+        double dt = currentTime - lastTime;
+        lastTime = timer.seconds();
         if (turretTarget != null) {
-            primaryServo.setPower(turretController.calculate(turretTarget, getTurretRadians()));
+            primaryServo.setPower(turretController.calcPID(turretTarget, getTurretRadians(), dt));
             secondaryServo.setPower(primaryServo.getPower());
         } else{
             primaryServo.setPower(0);

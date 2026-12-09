@@ -37,6 +37,7 @@ public class Robot {
     public ShotCalculator shotCalc; //will be made final once cade shenanigans are figured and sorted out
 
     public static Pose teleOpStartPose;
+    public static final Double AUTO_RPM = 2800.0;
     public static Boolean autoHasRan = false;
 
     public Robot(HardwareMap hwMap, Telemetry telemetry){

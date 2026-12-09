@@ -31,7 +31,7 @@ public class Transfer {
     // intake, uptake speed constants
     TransferStates transferState = TransferStates.HOLD;
     final double INTAKE_SPEED = 1;
-    final double TRANSFER_FOR_INTAKE_SPEED = 0.1;
+    final double TRANSFER_FOR_INTAKE_SPEED = 0.6;
 
 
     public Transfer(HardwareMap hwMap){
@@ -96,6 +96,7 @@ public class Transfer {
 
             case UPTAKE:
 //                 raiseIntake();
+                 setOpenBlockGatePosition();
                  intake.setPower(INTAKE_SPEED);
                  transfer.setPower(INTAKE_SPEED);
                  break;

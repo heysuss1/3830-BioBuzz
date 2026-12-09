@@ -37,7 +37,6 @@ public class Fire {
         switch(fireState) {
             case START:
                 if (robot.allSystemsReady() || (timer.seconds() > 2)) {
-                    robot.transfer.setOpenBlockGatePosition();
                     setFireState(FireStates.FIRE);
                 }
                 break;

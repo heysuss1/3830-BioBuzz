@@ -8,7 +8,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.controllers.PIDFF;
 
 public class Flywheel {
-    private final DcMotorEx flyMotor;
+    private final DcMotorEx primaryFlyMotor;
+    private final DcMotorEx secondaryFlyMotor;
+
     private final ElapsedTime timer;
     private double kP = 0.003; double kV = 0.0001745; double kI = 0; double kS = 0.042; double kD = 0.000001;
     private final PIDFF pidff = new PIDFF(kP,0,0,kS,kV,0,0);
@@ -22,10 +24,15 @@ public class Flywheel {
     private static final double TICKS_PER_REV = 28.0;
 
     public Flywheel(HardwareMap hwMap){
-        this.flyMotor = hwMap.get(DcMotorEx.class, "flywheel");
-        this.flyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        this.flyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        this.flyMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        this.primaryFlyMotor = hwMap.get(DcMotorEx.class, "flywheel");
+        this.primaryFlyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        this.primaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        this.primaryFlyMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        this.secondaryFlyMotor = hwMap.get(DcMotorEx.class, "flywheel2");
+        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        this.secondaryFlyMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
         this.timer = new ElapsedTime();
         this.timer.reset();
@@ -46,7 +53,7 @@ public class Flywheel {
         return alwaysShoot;
     }
     public double getPower(){
-        return flyMotor.getPower();
+        return primaryFlyMotor.getPower();
     }
 
     public void setPIDFF(double kp, double ki, double kd, double ks, double kv, double ka, double integralMax) {
@@ -54,13 +61,14 @@ public class Flywheel {
     }
 
     public void setPower(double power){
-        flyMotor.setPower(power);
+        primaryFlyMotor.setPower(power);
+        secondaryFlyMotor.setPower(primaryFlyMotor.getPower());
     }
     public void setAlwaysShoot(boolean alwaysShoot) {
         this.alwaysShoot = alwaysShoot;
     }
     public double getRPM() {
-        double ticksPerSecond = flyMotor.getVelocity();
+        double ticksPerSecond = primaryFlyMotor.getVelocity();
         return ticksPerSecond*60.0/TICKS_PER_REV;
     }
     public boolean isAtTarget(){
@@ -85,10 +93,10 @@ public class Flywheel {
             double totalPower = pidff.calcPIDFF(getRPM(), targetRPM, dt, targetRPM, 0);
             totalPower *= 12.0 / getVoltage();
             totalPower = Math.min(Math.max(totalPower, 0), 1);
-            flyMotor.setPower(totalPower);
+            setPower(totalPower);
 
         } else {
-            flyMotor.setPower(0);
+            setPower(0);
         }
     }
 }

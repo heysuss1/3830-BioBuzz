@@ -57,6 +57,7 @@ public class OneTipRepeated extends LinearOpMode{
         public void pathUpdate(){
         switch (state){
             case START:
+                robot.flywheel.setTargetRPM(Robot.AUTO_RPM);
                 //If the robot is done moving, (so it was either never moving or is that the end of its path),
                 //then start shooting.
                 if (!robot.follower.isBusy()){
@@ -124,8 +125,8 @@ public class OneTipRepeated extends LinearOpMode{
                 robot.hood.setPitchTarget(0.0);
                 Robot.setTeleOpStartPose(robot.follower.pose());
                 robot.update();
+                Robot.setTeleOpStartPose(robot.follower.pose());
             }
-            Robot.setTeleOpStartPose(robot.follower.pose());
     }
 
 

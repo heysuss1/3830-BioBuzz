@@ -5,54 +5,56 @@ import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.controllers.PidfController;
+import org.firstinspires.ftc.teamcode.controllers.PIDFF;
+import org.firstinspires.ftc.teamcode.subsystems.TurretServo;
 
 @Config
 @TeleOp(name = "Turret Tuner", group = "Tuning")
 public class TurretTuner extends LinearOpMode {
-    // gains — copy into Turret.TurretParams when done
-    public static double kP = 0, kI = 0, kD = 0, kF = 0, iZone = 0;
+    // gains — copy into TurretServo.TurretParams when done
+    public static double kP = 0, kI = 0, kD = 0, kS = 0;
+    public static double integralMax = 0;
 
-    // geometry — must match Turret.TurretParams
-    public static double GEAR_RATIO = 32.0 / 120.0;
-    public static double TICKS_PER_REV = 28;   // motor encoder ticks per rev of the motor OUTPUT shaft
-    public static double MAX_DEG = 45;        // soft limit each way (10pi/9 rad)
-    public static boolean REVERSE_MOTOR = false;
+    // must match TurretServo.TurretParams
+    public static double MAX_DEG = 45;          // soft limit each way
+    public static double TOLERANCE_DEG = 1.5;
 
     // test settings
     public static boolean manualMode = true;
-    public static double manualPower = 0.2;
+    public static double manualPower = 0.1;     // also how you find kS: raise until it barely moves
     public static double targetA_Deg = 0;
-    public static double targetB_Deg = 90;
-    public static double maxPower = 0.6;       // power cap while tuning
+    public static double targetB_Deg = 30;
+    public static double maxPower = 0.6;        // power cap while tuning
 
     @Override
     public void runOpMode() {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
-        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, "turretMotor");
-        motor.setDirection(REVERSE_MOTOR ? DcMotor.Direction.REVERSE : DcMotor.Direction.FORWARD);
-        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // our PID, not the hub's
-
-        PidfController controller = new PidfController(kP, kI, kD, kF, iZone);
+        // Turret must point forward NOW — TurretServo zeroes in its constructor
+        TurretServo turret = new TurretServo(hardwareMap, telemetry);
+        PIDFF controller = new PIDFF(kP, kI, kD, 0, 0, 0, integralMax);
+        ElapsedTime timer = new ElapsedTime();
+        double lastTime = 0;
         boolean useB = false;
 
-        telemetry.addLine("Turret pointing forward? Encoder zeroes now.");
+        telemetry.addLine("Turret pointing forward? It zeroed on init.");
         telemetry.update();
         waitForStart();
+        timer.reset();
 
         while (opModeIsActive()) {
+            double now = timer.seconds();
+            double dt = now - lastTime;
+            lastTime = now;
+
             if (gamepad1.aWasPressed()) useB = !useB;
 
-            double ticks = motor.getCurrentPosition();
-            double turretDeg = ticks / TICKS_PER_REV * GEAR_RATIO * 360.0;
+            double currentDeg = Math.toDegrees(turret.getTurretRadians());   // read once
             double targetDeg = Range.clip(useB ? targetB_Deg : targetA_Deg, -MAX_DEG, MAX_DEG);
+            double errorDeg = targetDeg - currentDeg;
 
             double power;
             if (manualMode) {
@@ -61,24 +63,29 @@ public class TurretTuner extends LinearOpMode {
                 else power = 0;
                 controller.reset();
             } else {
-                controller.setPidCoefficients(kP, kI, kD, kF, iZone);
-                power = controller.calculate(Math.toRadians(targetDeg), Math.toRadians(turretDeg));
+                controller.setCoefficients(kP, kI, kD, 0, 0, 0, integralMax);
+                // same order as TurretServo.update(): measured, target
+                power = controller.calcPID(Math.toRadians(currentDeg), Math.toRadians(targetDeg), dt);
+                if (Math.abs(errorDeg) > TOLERANCE_DEG) {
+                    power += Math.signum(errorDeg) * kS;
+                } else {
+                    power = 0;
+                }
             }
 
             // soft limits: never push further past the limit (protects wires)
-            if (turretDeg > MAX_DEG && power > 0) power = 0;
-            if (turretDeg < -MAX_DEG && power < 0) power = 0;
+            if (currentDeg > MAX_DEG && power > 0) power = 0;
+            if (currentDeg < -MAX_DEG && power < 0) power = 0;
             power = Range.clip(power, -maxPower, maxPower);
-            motor.setPower(power);
+            turret.setPower(power);
 
             telemetry.addData("mode", manualMode ? "MANUAL (dpad L/R)" : "PID (A = swap target)");
             telemetry.addData("targetDeg", targetDeg);
-            telemetry.addData("turretDeg", turretDeg);
-            telemetry.addData("errorDeg", targetDeg - turretDeg);
+            telemetry.addData("turretDeg", currentDeg);
+            telemetry.addData("errorDeg", errorDeg);
             telemetry.addData("power", power);
-            telemetry.addData("ticks", ticks);
             telemetry.update();
         }
-        motor.setPower(0);
+        turret.setPower(0);
     }
 }

@@ -67,6 +67,11 @@ public class TurretServo {
         turretLayer = 0;
     }
 
+    public void setPower(double power) {
+        primaryServo.setPower(power);
+        secondaryServo.setPower(primaryServo.getPower());
+    }
+
 
     public Double getTurretTarget() {
         return this.turretTarget;
@@ -96,21 +101,23 @@ public class TurretServo {
     public void update() {
         double currentTime = timer.seconds();
         double dt = currentTime - lastTime;
-        lastTime = timer.seconds();
+        lastTime = currentTime;
         if (turretTarget != null) {
-            double pidOutput = turretController.calcPID(getTurretRadians(),turretTarget, dt);
-            double error = turretTarget - getTurretRadians();
+            double current = getTurretRadians();
+
+            double pidOutput = turretController.calcPID(current,turretTarget, dt);
+            double error = turretTarget - current;
             double power = pidOutput;
             if(Math.abs(error) > TurretParams.TOLERANCE){
                 power += Math.signum(error) * TurretParams.KS;
             } else {
                 power = 0;
             }
-            if (turretTarget > TurretParams.MAX_TURRET_ROTATION && power > 0) power = 0;
-            if (turretTarget < -TurretParams.MAX_TURRET_ROTATION && power < 0) power = 0;
+            if (current > TurretParams.MAX_TURRET_ROTATION && power > 0) power = 0;
+            if (current < -TurretParams.MAX_TURRET_ROTATION && power < 0) power = 0;
 
-            primaryServo.setPower(power);
-            secondaryServo.setPower(primaryServo.getPower());
+            power = Range.clip(power, -1.0, 1.0);
+            setPower(power);
         }
         else{
             primaryServo.setPower(0);
@@ -119,6 +126,7 @@ public class TurretServo {
     }
 
     public boolean isAtTarget(){
+        if (turretTarget == null) return false;
         return Math.abs(getTurretTarget()-getTurretRadians()) < TurretParams.TOLERANCE;
     }
 

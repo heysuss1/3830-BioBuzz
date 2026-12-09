@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import androidx.appcompat.widget.WithHint;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -10,14 +8,11 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Transfer {
     private DcMotor intake;
     private DcMotor transfer;
-    private Servo raiseIntakeL;
-    private Servo raiseIntakeR;
-    private Servo rampRight;
-    private Servo rampLeft;
     private Servo blockGate;
     private Servo flowerMech;
-    double flowerMechDownPosition;
-    double flowerMechIntakePosition;
+    double flowerMechDownPosition = 0.2;
+    double flowerMechUpPosition = 0.8;
+    public boolean flowerMechUp = false;
     double blockPosition;
     double openPosition;
     private double intakeLeftUpPosition;
@@ -44,6 +39,9 @@ public class Transfer {
         transfer.setDirection(DcMotorSimple.Direction.FORWARD);
         transfer.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         transfer.setPower(0);
+
+        blockGate = hwMap.get(Servo.class, "blockGate");
+        flowerMech = hwMap.get(Servo.class, "flowerMech");
 
 //        raiseIntakeR = hwMap.get(Servo.class, "raiseIntakeR");
 //        raiseIntakeL = hwMap.get(Servo.class, "raiseIntakeL");
@@ -101,6 +99,15 @@ public class Transfer {
                  transfer.setPower(INTAKE_SPEED);
                  break;
         }
+        flowerMechUpdate();
+    }
+
+    public void flowerMechUpdate(){
+        if (flowerMechUp){
+            setFlowerMechUpPosition();
+        } else {
+            setFlowerMechDownPosition();
+        }
     }
     public void setOpenBlockGatePosition(){
         blockGate.setPosition(openPosition);
@@ -111,8 +118,8 @@ public class Transfer {
     public void setFlowerMechDownPosition(){
         flowerMech.setPosition(flowerMechDownPosition);
     }
-    public void setFlowerMechIntakePosition(){
-        flowerMech.setPosition(flowerMechIntakePosition);
+    public void setFlowerMechUpPosition(){
+        flowerMech.setPosition(flowerMechUpPosition);
     }
     public void setHoldMode(){
         setTransferState(TransferStates.HOLD);

@@ -32,7 +32,7 @@ public class Flywheel {
         this.secondaryFlyMotor = hwMap.get(DcMotorEx.class, "flywheel2");
         this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        this.secondaryFlyMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        this.secondaryFlyMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         this.timer = new ElapsedTime();
         this.timer.reset();

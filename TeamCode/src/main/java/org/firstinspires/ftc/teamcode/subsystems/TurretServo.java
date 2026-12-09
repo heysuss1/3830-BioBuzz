@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -22,7 +23,7 @@ public class TurretServo {
     private CRServo secondaryServo;
     private PIDFF turretController;
     private double lastTime;
-    Timer timer;
+    ElapsedTime timer;
     private static double encoderOffset = 0.0; //in radians;
     DcMotorEx encoder;
     private Double turretTarget = null;
@@ -31,7 +32,7 @@ public class TurretServo {
     private int turretLayer;
     private static final class TurretParams {
 //        private static final double KP = 0.001, KI = 0.0, KD = 0.05, KF = 0.0, I_ZONE = 0.0;
-        private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0;
+        private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0, KS = 0.0;
         private static final double GEAR_RATIO = 1/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
         private static final double TOLERANCE = 0.0261799; //(1.5 degrees in radians)
         //private static final double
@@ -51,6 +52,7 @@ public class TurretServo {
 
         encoder = hwMap.get(DcMotorEx.class, "turretEncoder");
         encoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        timer = new ElapsedTime();
 
         if (!Robot.autoHasRan){
             encoderOffset = encoder.getCurrentPosition();
@@ -96,9 +98,21 @@ public class TurretServo {
         double dt = currentTime - lastTime;
         lastTime = timer.seconds();
         if (turretTarget != null) {
-            primaryServo.setPower(turretController.calcPID(turretTarget, getTurretRadians(), dt));
+            double pidOutput = turretController.calcPID(getTurretRadians(),turretTarget, dt);
+            double error = turretTarget - getTurretRadians();
+            double power = pidOutput;
+            if(Math.abs(error) > TurretParams.TOLERANCE){
+                power += Math.signum(error) * TurretParams.KS;
+            } else {
+                power = 0;
+            }
+            if (turretTarget > TurretParams.MAX_TURRET_ROTATION && power > 0) power = 0;
+            if (turretTarget < -TurretParams.MAX_TURRET_ROTATION && power < 0) power = 0;
+
+            primaryServo.setPower(power);
             secondaryServo.setPower(primaryServo.getPower());
-        } else{
+        }
+        else{
             primaryServo.setPower(0);
             secondaryServo.setPower(0);
         }

@@ -19,6 +19,8 @@ public class TurretServo {
     private CRServo primaryServo;
     private CRServo secondaryServo;
     private PidfController turretController;
+    private static double encoderOffset = 0.0; //in radians;
+    DcMotorEx encoder;
     private Double turretTarget = null;
     public boolean lockTurret = false;
     public Double lockedTurretTarget = 0.0;
@@ -26,7 +28,7 @@ public class TurretServo {
     private static final class TurretParams {
 //        private static final double KP = 0.001, KI = 0.0, KD = 0.05, KF = 0.0, I_ZONE = 0.0;
         private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0;
-        private static final double GEAR_RATIO = 32.0/120.0, TICKS_PER_REVOLUTION = 557;
+        private static final double GEAR_RATIO = 32.0/120.0, TICKS_PER_REVOLUTION = 8192;
         private static final double TOLERANCE = 0.0261799; //(1.5 degrees in radians)
         //private static final double
         private static final double MAX_TURRET_ROTATION = Math.PI / 4.0; //in each direction, in radians
@@ -43,6 +45,9 @@ public class TurretServo {
         primaryServo = hwMap.get(CRServo.class, "primaryTurretServo");
         secondaryServo = hwMap.get(CRServo.class, "secondaryTurretServo");
 
+        encoder = hwMap.get(DcMotorEx.class, "turretEncoder");
+        encoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        encoderOffset = encoder.getCurrentPosition();
 
         primaryServo.setDirection(DcMotorSimple.Direction.FORWARD);
         secondaryServo.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -58,7 +63,7 @@ public class TurretServo {
     }
 
 
-    public DcMotorEx getPrimaryServo(){
+    public CRServo getPrimaryServo(){
         return primaryServo;
     }
     public double calcTurretTarget(Double targetYaw, double currentYaw) { //the *setter* method for the turret
@@ -93,7 +98,7 @@ public class TurretServo {
     }
 
     public double getTurretRadians() {
-//        double ticks = turretMotor.getCurrentPosition();
+        double ticks = encoder.getCurrentPosition()-encoderOffset;
         double motorRotations = ticks/TurretParams.TICKS_PER_REVOLUTION;
         double turretRotations = motorRotations * TurretParams.GEAR_RATIO;
         return 2 * Math.PI * turretRotations;

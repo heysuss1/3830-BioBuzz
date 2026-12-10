@@ -127,8 +127,8 @@ public class OneTip4Balls extends LinearOpMode {
                 Robot.setTeleOpStartPose(robot.follower.pose());
 
                 robot.update();
+                Robot.setTeleOpStartPose(robot.follower.pose());
             }
-            Robot.setTeleOpStartPose(robot.follower.pose());
     }
 
 }

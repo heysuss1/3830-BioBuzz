@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.subsystems.TurretServo;
 
 import java.util.List;
 
@@ -26,9 +27,10 @@ public class Robot {
     List<LynxModule> allHubs;
     public final Hood hood;
     public final Flywheel flywheel;
-    public final Turret turret;
+    public final TurretServo turret;
     public final Transfer transfer;
     public final Follower follower;
+
     public AimCalculator aimCalc;
     public double speed = 0.8;
     public enum Team {RED, BLUE}
@@ -36,6 +38,7 @@ public class Robot {
     public ShotCalculator shotCalc; //will be made final once cade shenanigans are figured and sorted out
 
     public static Pose teleOpStartPose;
+    public static final Double AUTO_RPM = 2800.0;
     public static Boolean autoHasRan = false;
 
     public Robot(HardwareMap hwMap, Telemetry telemetry){
@@ -44,7 +47,8 @@ public class Robot {
         hood = new Hood(hwMap, telemetry);
         flywheel = new Flywheel(hwMap);
         aimCalc = new AimCalculator();
-        turret = new Turret(hwMap, telemetry);
+        turret = new TurretServo(hwMap, telemetry);
+
         transfer = new Transfer(hwMap);
         allHubs = hwMap.getAll(LynxModule.class);
         shotCalc = new ShotCalculator();

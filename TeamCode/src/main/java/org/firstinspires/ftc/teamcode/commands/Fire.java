@@ -1,11 +1,14 @@
 package org.firstinspires.ftc.teamcode.commands;
 
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.math.AimCalculator;
 
 public class Fire {
+
+
     private final Robot robot;
     private final ElapsedTime timer = new ElapsedTime();
     private final double SHOT_TIME = 1.5;
@@ -45,10 +48,14 @@ public class Fire {
                     robot.flywheel.setTargetRPM(null);
                 }
                 break;
+            case DONE:
+                robot.transfer.setCloseBlockGatePosition();
+                break;
         }
     }
     public void end(boolean interrupted) {
             robot.transfer.setHoldMode();
     }
+
 
 }

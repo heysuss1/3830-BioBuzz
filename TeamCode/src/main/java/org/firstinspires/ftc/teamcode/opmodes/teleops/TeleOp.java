@@ -91,6 +91,9 @@ public class TeleOp extends LinearOpMode {
                 robot.transfer.setHoldMode();
             }
 
+            if(gamepad1.leftTriggerWasPressed()){
+                robot.transfer.flowerMechUp = !robot.transfer.flowerMechUp;
+            }
             if (gamepad1.rightTriggerWasPressed()){
                 fire.start();
             }

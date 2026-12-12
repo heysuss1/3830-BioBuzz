@@ -83,7 +83,8 @@ public class ShotCalculator
     }
 
     //regressions
-    //see https://www.desmos.com/calcuator/zz6c359i9y
+    //see https://www.desmos.com/calculator/zz6c359i9y
+    //meet 2: https://www.desmos.com/calculator/b7catfoboa
     private double rpmRegress(double d) { //returns the rpm
         // using the xy distance to the hive, determine rpm
         // I'd suggest a degree-2

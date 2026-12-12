@@ -89,7 +89,8 @@ public class ShotCalculator
     private double rpmRegress(double d) { //returns the rpm
         // using the xy distance to the hive, determine rpm
         // I'd suggest a degree-2
-        return 0.4447 * d * d - 15.16*d + 3147.72;
+        // meet 1: return 0.4447 * d * d - 15.16*d + 3147.72;
+        return 1.8513 * d * d - 114.88236 * d + 5073.6896;
     }
     private double pitchRegress(double d) { //returns the servo position
 

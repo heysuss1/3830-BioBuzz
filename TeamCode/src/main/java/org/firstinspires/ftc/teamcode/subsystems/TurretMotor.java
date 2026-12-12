@@ -6,11 +6,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.controllers.PidfController;
-import org.firstinspires.ftc.teamcode.math.AimCalculator;
 
-public class Turret {
+public class TurretMotor {
     private HardwareMap hwMap;
     private Telemetry telemetry;
     private DcMotorEx turretMotor;
@@ -33,7 +31,7 @@ public class Turret {
     public void setPIDFCoefficients(double kP, double kI, double kD){
         turretController.setPidCoefficients(kP, kI, kD);
     }
-    public Turret(HardwareMap hwMap, Telemetry telemetry) {
+    public TurretMotor(HardwareMap hwMap, Telemetry telemetry) {
         this.hwMap = hwMap;
         this.telemetry = telemetry;
 
@@ -74,6 +72,8 @@ public class Turret {
         }
         return turretTargetTransformed;
     }
+
+
 
     public void update() {
         if (turretTarget != null) {

@@ -101,6 +101,9 @@ public class TeleOp extends LinearOpMode {
             if (gamepad2.leftBumperWasPressed()){
                 robot.turret.lockTurret = !robot.turret.lockTurret;
             }
+            if (gamepad2.rightTriggerWasPressed()){
+                robot.turret.reZeroTurret();
+            }
             if (gamepad1.rightBumperWasPressed()){
                 robot.transfer.setIntakeMode();
             } else if (gamepad1.circleWasPressed()){
@@ -115,6 +118,8 @@ public class TeleOp extends LinearOpMode {
             if (gamepad1.rightTriggerWasPressed()){
                 fire.start();
             }
+
+
             if (gamepad2.dpadDownWasPressed()){
                 if (autoShoot){
                     regressionRPMOffset -= 50;
@@ -186,6 +191,7 @@ public class TeleOp extends LinearOpMode {
                 telemetry.addData("turret target", robot.turret.getTurretTarget() * (180.0/Math.PI));
             }
             telemetry.addData("turret pos", robot.turret.getTurretRadians() * (180/Math.PI));
+            telemetry.addData("passover turret position", Robot.turretPosition);
             telemetry.addData("pitch", robot.shotCalc.getPitch());
             telemetry.addData("Power that the turret is getting", robot.turret.getPower());
             telemetry.update();

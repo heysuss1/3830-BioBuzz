@@ -78,6 +78,10 @@ public class TurretServo {
         turretLayer = 0;
     }
 
+    public void reZeroTurret(){
+        encoderOffset = encoder.getCurrentPosition();
+    }
+
     public void setPower(double power) {
         primaryServo.setPower(power);
         secondaryServo.setPower(-primaryServo.getPower());

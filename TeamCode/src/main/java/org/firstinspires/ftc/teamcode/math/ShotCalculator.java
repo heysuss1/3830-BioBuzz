@@ -47,6 +47,7 @@ public class ShotCalculator
         //TODO: go to pedropathing and see what velocity they return and refactor ur code to use that
         //pedro stuff goes here to update robotPos, robotVel, hivePos
         double hivePos_x = getHiveTarget(robotPos).x();
+        // I want richies big fat cock (chicken btw)
         double hivePos_y = getHiveTarget(robotPos).y();
 
 

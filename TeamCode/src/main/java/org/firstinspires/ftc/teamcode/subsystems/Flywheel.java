@@ -9,10 +9,10 @@ import org.firstinspires.ftc.teamcode.controllers.PIDFF;
 
 public class Flywheel {
     private final DcMotorEx primaryFlyMotor;
-    private final DcMotorEx secondaryFlyMotor;
+//    private final DcMotorEx secondaryFlyMotor;
 
     private final ElapsedTime timer;
-    private double kP = 0.003; double kV = 0.0001745; double kI = 0; double kS = 0.042; double kD = 0.000001;
+    private double kP = 0.0025; double kV = 0.000162; double kI = 0; double kS = 0.049; double kD = 0.000001;
     private final PIDFF pidff = new PIDFF(kP,0,0,kS,kV,0,0);
     private Double targetRPM = null;
     private double lastTime;
@@ -29,10 +29,10 @@ public class Flywheel {
         this.primaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         this.primaryFlyMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        this.secondaryFlyMotor = hwMap.get(DcMotorEx.class, "flywheel2");
-        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        this.secondaryFlyMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+//        this.secondaryFlyMotor = hwMap.get(DcMotorEx.class, "flywheel2");
+//        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+//        this.secondaryFlyMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+//        this.secondaryFlyMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         this.timer = new ElapsedTime();
         this.timer.reset();
@@ -62,7 +62,7 @@ public class Flywheel {
 
     public void setPower(double power){
         primaryFlyMotor.setPower(power);
-        secondaryFlyMotor.setPower(primaryFlyMotor.getPower());
+//        secondaryFlyMotor.setPower(primaryFlyMotor.getPower());
     }
     public void setAlwaysShoot(boolean alwaysShoot) {
         this.alwaysShoot = alwaysShoot;

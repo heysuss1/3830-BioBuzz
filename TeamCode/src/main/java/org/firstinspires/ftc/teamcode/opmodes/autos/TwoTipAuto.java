@@ -35,7 +35,7 @@ public class TwoTipAuto extends LinearOpMode {
 
     private final Pose start = poseFactory.of(52.8, 8.2, 90);
     private final Pose loadingZonePoint = poseFactory.of(9.52, 7.68, 180);
-    private final Pose startOfFlower1 = poseFactory.of(16.06, 46.23, -45.9884);
+    private final Pose startOfFlower1 = poseFactory.of(16.06, 46.23, 180);
     private final Pose hive2HivePoint = poseFactory.of(53.4904, 126.2922, -115.0569);
     private final Pose startOfFlower2 = poseFactory.of(46.74, 122.43, 90);
     private final Pose point6 = poseFactory.of(46.5508, 129.6989, -88.446);
@@ -109,20 +109,26 @@ public class TwoTipAuto extends LinearOpMode {
                 }
                 break;
             case INTAKE:
+
                 if (!robot.follower.isBusy()){
                     if (intakeCount == 0){
                         robot.follower.follow(backToShoot());
+                        intakeCount += 1;
+                        setState(PathState.START);
                     } else if (intakeCount == 1){
                         if (timer.seconds() > 2){
                             robot.follower.follow(toHive2Shoot());
+                            intakeCount += 1;
+                            setState(PathState.START);
                         }
                     } else if (intakeCount == 2){
                         if (timer.seconds() > 2){
                             robot.follower.follow(toShootFromFlower2());
+                            intakeCount += 1;
+                            setState(PathState.START);
                         }
                     }
-                    intakeCount += 1;
-                    setState(PathState.START);
+
                 }
 
                 break;
@@ -156,15 +162,15 @@ public class TwoTipAuto extends LinearOpMode {
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.update();
-                robot.flywheel.setTargetRPM(3470.0);
+                robot.flywheel.setTargetRPM(3580.0);
                 robot.turret.calcTurretTarget(
                         robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                         robot.follower.pose().heading()
                 );
                 robot.hood.setPitchTarget(0.0);
-                Robot.setTeleOpStartPose(robot.follower.pose());
+                Robot.setTeleOpStartPose(robot.follower.pose(), robot.turret.getTurretRadians());
                 robot.update();
-                Robot.setTeleOpStartPose(robot.follower.pose());
+                Robot.setTeleOpStartPose(robot.follower.pose(), robot.turret.getTurretRadians());
             }
     }
 

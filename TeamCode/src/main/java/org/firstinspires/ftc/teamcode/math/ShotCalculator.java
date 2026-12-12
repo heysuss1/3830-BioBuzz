@@ -1,9 +1,12 @@
 package org.firstinspires.ftc.teamcode.math;
 
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.FieldConstants;
 import org.firstinspires.ftc.teamcode.Robot;
+
+import java.nio.file.Path;
 
 public class ShotCalculator
 {
@@ -90,12 +93,18 @@ public class ShotCalculator
         // using the xy distance to the hive, determine rpm
         // I'd suggest a degree-2
         // meet 1: return 0.4447 * d * d - 15.16*d + 3147.72;
-        return 1.8513 * d * d - 114.88236 * d + 5073.6896;
+        // meet 2 old: return 1.8513 * d * d - 114.88236 * d + 5073.6896;
+        return -0.0312795*d*d*d+3.32811*d*d-96.08846*d+3989.91144;
     }
     private double pitchRegress(double d) { //returns the servo position
 
         // I'd suggest a degree-2
-        return -0.2182 * Math.atan(1.03464 * d - 22.63423) + 0.32795;
+        //meet 1: return -0.2182 * Math.atan(1.03464 * d - 22.63423) + 0.32795;
+        if (d <= 29) {
+            return Range.clip(-0.0893443*d + 2.57049, 0, 1);
+        } else {
+            return 0;
+        }
     }
 
     //getters

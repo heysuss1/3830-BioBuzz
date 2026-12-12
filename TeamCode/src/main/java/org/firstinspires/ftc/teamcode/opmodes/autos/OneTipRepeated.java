@@ -118,15 +118,15 @@ public class OneTipRepeated extends LinearOpMode{
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.update();
-                robot.flywheel.setTargetRPM(3580.0);
+                robot.flywheel.setTargetRPM(3600.0);
                 robot.turret.calcTurretTarget(
                         robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                         robot.follower.pose().heading()
                 );
                 robot.hood.setPitchTarget(0.0);
-                Robot.setTeleOpStartPose(robot.follower.pose());
+                Robot.setTeleOpStartPose(robot.follower.pose(), robot.turret.getTurretRadians());
                 robot.update();
-                Robot.setTeleOpStartPose(robot.follower.pose());
+                Robot.setTeleOpStartPose(robot.follower.pose(), robot.turret.getTurretRadians());
             }
     }
 

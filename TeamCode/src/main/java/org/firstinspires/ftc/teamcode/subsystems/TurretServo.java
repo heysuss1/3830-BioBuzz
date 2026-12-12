@@ -44,6 +44,11 @@ public class TurretServo {
         turretController.setCoefficients(kP, kI, kD, 0.0, 0.0, 0.0, 0.0);
     }
 
+    public void setEncoderOffset(double turretPosition){
+        double currentTicks = encoder.getCurrentPosition();
+        encoderOffset = currentTicks+((turretPosition/(2*Math.PI)/TurretParams.GEAR_RATIO)*TurretParams.TICKS_PER_REVOLUTION);
+    }
+
     public double getPower(){
         return primaryServo.getPower();
     }

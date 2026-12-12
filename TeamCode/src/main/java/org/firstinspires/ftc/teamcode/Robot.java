@@ -33,6 +33,7 @@ public class Robot {
 
     public AimCalculator aimCalc;
     public double speed = 0.8;
+    public static double turretPosition = 0;
     public enum Team {RED, BLUE}
     Team team = Team.RED;
     public ShotCalculator shotCalc; //will be made final once cade shenanigans are figured and sorted out
@@ -91,12 +92,14 @@ public class Robot {
     public boolean allSystemsReady(){
         return (flywheel.isAtTarget() /*hood.isAtTarget()*/ /*&& turret.isAtTarget()*/);
     }
-    public static void setTeleOpStartPose(Pose pose){
+    public static void setTeleOpStartPose(Pose pose, Double turretAngle){
         teleOpStartPose = pose;
+        turretPosition = turretAngle;
     }
 
     public void startFromTeleop(){
         if (autoHasRan){
+            turret.setEncoderOffset(turretPosition);
             follower.setPose(teleOpStartPose);
         }
     }

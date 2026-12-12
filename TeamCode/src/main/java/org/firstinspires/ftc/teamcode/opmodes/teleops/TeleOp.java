@@ -41,16 +41,17 @@ public class TeleOp extends LinearOpMode {
     boolean autoShoot = true;
     double regressionRPMOffset = 0;
     double turretOffset = 0;
-    Double targetRPM = 3350.0;
+    Double targetRPM = 3430.0;
     public static double kP, kI, kD, kF;
     public static double hive_x = 57.6;
     public static double hive_y = 51.8;
-    public static double bottomTurretTargetX = 57.7;
-    public static double bottomTurretTargetY = 55.0;
+    public static double bottomTurretTargetX = 58;
+    public static double bottomTurretTargetY = 55;
     Pose resetPose = new Pose(6.2, 8.2, Math.toRadians(90));
     public void runOpMode() {
         robot = new Robot(hardwareMap, telemetry);
         fire = new Fire(robot);
+
         kP = 1.5;
 
         Robot.Team team = Robot.Team.RED;

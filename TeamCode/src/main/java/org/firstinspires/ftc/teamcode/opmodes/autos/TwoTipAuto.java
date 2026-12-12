@@ -25,18 +25,23 @@ public class TwoTipAuto extends LinearOpMode {
 
     Robot robot;
     int shotCount = 0;
+    int intakeCount = 0;
 
     PathState state = PathState.START;
     Fire fire;
     Timer timer;
 
-        private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-        private final Pose start = poseFactory.of(52.8, 8.2, 90);
-        private final Pose loadingZonePoint = poseFactory.of(9.52, 7.68, 180);
-//        private final Pose start_2 = poseFactory.of(56.648, 7.6757, 179.9487);
-            private final Pose parkPoint = poseFactory.of(9.63, 92.54, 90);
-        private final Pose parkPointControl = poseFactory.of(9.4716, 20.3571, 90);
+    private final Pose start = poseFactory.of(52.8, 8.2, 90);
+    private final Pose loadingZonePoint = poseFactory.of(9.52, 7.68, 180);
+    private final Pose startOfFlower1 = poseFactory.of(16.06, 46.23, -45.9884);
+    private final Pose hive2HivePoint = poseFactory.of(53.4904, 126.2922, -115.0569);
+    private final Pose startOfFlower2 = poseFactory.of(46.74, 122.43, 90);
+    private final Pose point6 = poseFactory.of(46.5508, 129.6989, -88.446);
+    private final Pose flower1ControlPoint = poseFactory.of(55.66, 36.77, 90);
+    private final Pose parkingPose = poseFactory.of(12.04, 120.8421, 14.3937);
+
 
         public Path toLoadingZone() {
             return Paths.line(start, loadingZonePoint).linear(start, loadingZonePoint,0.4);
@@ -46,8 +51,20 @@ public class TwoTipAuto extends LinearOpMode {
             return Paths.line(loadingZonePoint, start).linear(loadingZonePoint, start, 0.6);
         }
 
-        public Path toPark() {
-            return Paths.curve(start, parkPointControl, parkPoint).constant(90);
+        public Path toFlower1(){
+            return Paths.curve(start, flower1ControlPoint, startOfFlower1).linear(start, startOfFlower1, 0.6);
+        }
+        public Path toFlower2(){
+            return Paths.line(hive2HivePoint, startOfFlower2).linear(hive2HivePoint, startOfFlower2, 0.4);
+        }
+        public Path toShootFromFlower2(){
+            return Paths.line(startOfFlower2, hive2HivePoint).linear(startOfFlower2, hive2HivePoint, 0.4);
+        }
+        public Path toHive2Shoot(){
+            return Paths.line(startOfFlower1, hive2HivePoint).linear(start, hive2HivePoint, 0.6);
+        }
+        public Path toPark(){
+            return Paths.line(hive2HivePoint, parkingPose).linear(hive2HivePoint, parkingPose);
         }
         public void setState(PathState state){
             this.state = state;
@@ -57,6 +74,7 @@ public class TwoTipAuto extends LinearOpMode {
         switch (state){
             case START:
                 robot.flywheel.setTargetRPM(Robot.AUTO_RPM);
+                robot.transfer.setFlowerMechUpPosition();
                 //If the robot is done moving, (so it was either never moving or is that the end of its path),
                 //then start shooting.
                 if (!robot.follower.isBusy()){
@@ -74,6 +92,14 @@ public class TwoTipAuto extends LinearOpMode {
                         robot.follower.follow(toLoadingZone());
                         setState(PathState.INTAKE);
                     } else if (shotCount == 2) {
+                        robot.follower.follow(toFlower1());
+                        robot.transfer.setFlowerMechDownPosition();
+                        setState(PathState.INTAKE);
+                    } else if (shotCount == 3){
+                        robot.follower.follow(toFlower2());
+                        robot.transfer.setFlowerMechDownPosition();
+                        setState(PathState.INTAKE);
+                    } else if (shotCount == 4){
                         robot.follower.follow(toPark());
                         setState(PathState.PARKING);
                     }
@@ -81,8 +107,15 @@ public class TwoTipAuto extends LinearOpMode {
                 break;
             case INTAKE:
                 if (!robot.follower.isBusy()){
-                    robot.follower.follow(backToShoot());
+                    if (intakeCount == 0){
+                        robot.follower.follow(backToShoot());
+                    } else if (intakeCount == 1){
+                        robot.follower.follow(toHive2Shoot());
+                    } else if (intakeCount == 2){
+                        robot.follower.follow(toShootFromFlower2());
+                    }
                     setState(PathState.START);
+                    intakeCount += 1;
                 }
 
                 break;

@@ -51,7 +51,7 @@ public class TeleOp extends LinearOpMode {
     public void runOpMode() {
         robot = new Robot(hardwareMap, telemetry);
         fire = new Fire(robot);
-        kP = 3;
+        kP = 1.5;
 
         Robot.Team team = Robot.Team.RED;
 
@@ -186,6 +186,7 @@ public class TeleOp extends LinearOpMode {
             }
             telemetry.addData("turret pos", robot.turret.getTurretRadians() * (180/Math.PI));
             telemetry.addData("pitch", robot.shotCalc.getPitch());
+            telemetry.addData("Power that the turret is getting", robot.turret.getPower());
             telemetry.update();
             robot.clearCache();
         }

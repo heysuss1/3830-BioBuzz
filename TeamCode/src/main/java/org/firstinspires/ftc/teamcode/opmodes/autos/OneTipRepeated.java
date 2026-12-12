@@ -102,6 +102,7 @@ public class OneTipRepeated extends LinearOpMode{
             robot = new Robot(hardwareMap, telemetry);
             fire = new Fire(robot);
             robot.follower.setPose(start);
+            robot.transfer.setFlowerMechUpPosition();
 
             Robot.autoHasRan = true;
             timer = new Timer();
@@ -117,7 +118,7 @@ public class OneTipRepeated extends LinearOpMode{
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.update();
-                robot.flywheel.setTargetRPM(3470.0);
+                robot.flywheel.setTargetRPM(3580.0);
                 robot.turret.calcTurretTarget(
                         robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                         robot.follower.pose().heading()

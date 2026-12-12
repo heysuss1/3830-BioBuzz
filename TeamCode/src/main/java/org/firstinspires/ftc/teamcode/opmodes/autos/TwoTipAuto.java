@@ -61,7 +61,7 @@ public class TwoTipAuto extends LinearOpMode {
             return Paths.line(startOfFlower2, hive2HivePoint).linear(startOfFlower2, hive2HivePoint, 0.4);
         }
         public Path toHive2Shoot(){
-            return Paths.line(startOfFlower1, hive2HivePoint).linear(start, hive2HivePoint, 0.6);
+            return Paths.line(startOfFlower1, hive2HivePoint).linear(startOfFlower1, hive2HivePoint, 0.6);
         }
         public Path toPark(){
             return Paths.line(hive2HivePoint, parkingPose).linear(hive2HivePoint, parkingPose);
@@ -92,12 +92,15 @@ public class TwoTipAuto extends LinearOpMode {
                         robot.follower.follow(toLoadingZone());
                         setState(PathState.INTAKE);
                     } else if (shotCount == 2) {
+                        robot.transfer.setIntakeMode();
+
                         robot.follower.follow(toFlower1());
                         robot.transfer.setFlowerMechDownPosition();
                         setState(PathState.INTAKE);
                     } else if (shotCount == 3){
-                        robot.follower.follow(toFlower2());
                         robot.transfer.setFlowerMechDownPosition();
+                        robot.transfer.setIntakeMode();
+                        robot.follower.follow(toFlower2());
                         setState(PathState.INTAKE);
                     } else if (shotCount == 4){
                         robot.follower.follow(toPark());
@@ -110,12 +113,16 @@ public class TwoTipAuto extends LinearOpMode {
                     if (intakeCount == 0){
                         robot.follower.follow(backToShoot());
                     } else if (intakeCount == 1){
-                        robot.follower.follow(toHive2Shoot());
+                        if (timer.seconds() > 2){
+                            robot.follower.follow(toHive2Shoot());
+                        }
                     } else if (intakeCount == 2){
-                        robot.follower.follow(toShootFromFlower2());
+                        if (timer.seconds() > 2){
+                            robot.follower.follow(toShootFromFlower2());
+                        }
                     }
-                    setState(PathState.START);
                     intakeCount += 1;
+                    setState(PathState.START);
                 }
 
                 break;

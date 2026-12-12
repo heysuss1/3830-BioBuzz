@@ -33,7 +33,7 @@ public class TurretServo {
     public static final class TurretParams {
 //        private static final double KP = 0.001, KI = 0.0, KD = 0.05, KF = 0.0, I_ZONE = 0.0;
         private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0, KS = 0.0;
-        public static double GEAR_RATIO = 1/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
+        public static double GEAR_RATIO = .26/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
         private static final double TOLERANCE = 0.0261799; //(1.5 degrees in radians)
         //private static final double
         private static final double MAX_TURRET_ROTATION = Math.PI / 4.0; //in each direction, in radians
@@ -119,7 +119,7 @@ public class TurretServo {
             if (current < -TurretParams.MAX_TURRET_ROTATION && power < 0) power = 0;
 
             power = Range.clip(power, -1.0, 1.0);
-            setPower(power);
+            setPower(power*-1);
         }
         else{
             primaryServo.setPower(0);

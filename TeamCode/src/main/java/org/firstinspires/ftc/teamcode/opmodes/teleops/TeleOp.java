@@ -51,7 +51,7 @@ public class TeleOp extends LinearOpMode {
     public void runOpMode() {
         robot = new Robot(hardwareMap, telemetry);
         fire = new Fire(robot);
-        kP = 0.5;
+        kP = 3;
 
         Robot.Team team = Robot.Team.RED;
 
@@ -82,7 +82,7 @@ public class TeleOp extends LinearOpMode {
             if (gamepad2.squareWasPressed()){
                 autoShoot = !autoShoot;
             }
-            if (gamepad1.dpadDownWasPressed()){
+            if (gamepad1.backWasPressed()){
                 robot.follower.setPose(resetPose);
             }
             if (gamepad1.dpadUpWasPressed()){

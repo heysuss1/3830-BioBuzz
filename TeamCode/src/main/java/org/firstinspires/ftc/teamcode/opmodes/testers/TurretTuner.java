@@ -72,7 +72,7 @@ public class TurretTuner extends LinearOpMode {
             } else {
                 controller.setCoefficients(kP, kI, kD, 0, 0, 0, integralMax);
                 // same order as TurretServo.update(): measured, target
-                power = controller.calcPID(Math.toRadians(currentDeg), Math.toRadians(targetDeg), dt);
+                power = controller.calcPID(Math.toDegrees(currentDeg), Math.toDegrees(targetDeg), dt);
                 if (Math.abs(errorDeg) > TOLERANCE_DEG) {
                     power += Math.signum(errorDeg) * kS;
                 } else {
@@ -88,7 +88,7 @@ public class TurretTuner extends LinearOpMode {
 
             telemetry.addData("mode", manualMode ? "MANUAL (dpad L/R)" : "PID (A = swap target)");
             telemetry.addData("targetDeg", targetDeg);
-            telemetry.addData("turret position", robot.turret.getTurretRadians());
+            telemetry.addData("turret position", robot.turret.getTurretRadians() * (180.0/Math.PI));
             telemetry.addData("turretDeg", currentDeg);
             telemetry.addData("errorDeg", errorDeg);
             telemetry.addData("power", power);

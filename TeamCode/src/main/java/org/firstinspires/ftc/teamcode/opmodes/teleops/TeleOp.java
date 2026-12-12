@@ -18,7 +18,18 @@ import org.firstinspires.ftc.teamcode.math.Vector;
 import java.lang.reflect.Field;
 import java.util.Timer; //idk if this is the right one
 
-
+/*
+public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+    c.name.set("pinpoint");
+    c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+    c.xPodOffset.set(-4.108851275106115);
+    c.yPodOffset.set(-3.2070775670329414);
+    c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+    c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+    c.globalDistanceUnit.set(DistanceUnit.INCH);
+    c.offsetUnits.set(DistanceUnit.INCH);
+});
+ */
 
 @Config
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "Main Tele")
@@ -73,6 +84,12 @@ public class TeleOp extends LinearOpMode {
             }
             if (gamepad1.dpadDownWasPressed()){
                 robot.follower.setPose(resetPose);
+            }
+            if (gamepad1.dpadUpWasPressed()){
+                robot.transfer.setFlowerMechUpPosition();
+            }
+            if (gamepad1.dpadDownWasPressed()){
+                robot.transfer.setFlowerMechDownPosition();
             }
             if (gamepad2.dpadRightWasPressed()){
                 robot.turret.lockedTurretTarget += Math.toRadians(5);
@@ -140,6 +157,7 @@ public class TeleOp extends LinearOpMode {
                 robot.hood.setPitchTarget(robot.shotCalc.getPitch());
             } else {
                 robot.flywheel.setTargetRPM(targetRPM);
+                // 506 was here  lmaooooo
                 robot.hood.setPitchTarget(0.0);
             }
 //            robot.flywheel.setTargetRPM(robot.shotCalc.getRPM());

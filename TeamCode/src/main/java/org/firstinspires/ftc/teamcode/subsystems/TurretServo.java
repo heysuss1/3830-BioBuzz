@@ -30,10 +30,10 @@ public class TurretServo {
     public boolean lockTurret = false;
     public Double lockedTurretTarget = 0.0;
     private int turretLayer;
-    private static final class TurretParams {
+    public static final class TurretParams {
 //        private static final double KP = 0.001, KI = 0.0, KD = 0.05, KF = 0.0, I_ZONE = 0.0;
         private static final double KP = 0.5, KI = 0.0, KD = 0, KF = 0.0, I_ZONE = 0.0, KS = 0.0;
-        private static final double GEAR_RATIO = 1/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
+        public static double GEAR_RATIO = 1/*32.0/120.0*/, TICKS_PER_REVOLUTION = 8192;
         private static final double TOLERANCE = 0.0261799; //(1.5 degrees in radians)
         //private static final double
         private static final double MAX_TURRET_ROTATION = Math.PI / 4.0; //in each direction, in radians
@@ -48,7 +48,9 @@ public class TurretServo {
         this.telemetry = telemetry;
 
         primaryServo = hwMap.get(CRServo.class, "primaryTurretServo");
+        primaryServo.setDirection(DcMotorSimple.Direction.FORWARD);
         secondaryServo = hwMap.get(CRServo.class, "secondaryTurretServo");
+        secondaryServo.setDirection(DcMotorSimple.Direction.FORWARD);
 
         encoder = hwMap.get(DcMotorEx.class, "turretEncoder");
         encoder.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -69,7 +71,7 @@ public class TurretServo {
 
     public void setPower(double power) {
         primaryServo.setPower(power);
-        secondaryServo.setPower(primaryServo.getPower());
+        secondaryServo.setPower(-primaryServo.getPower());
     }
 
 

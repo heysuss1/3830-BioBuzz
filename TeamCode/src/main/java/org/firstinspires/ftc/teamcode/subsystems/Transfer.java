@@ -6,15 +6,18 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Transfer {
+
+    //Position down - 0.66
+    //Position up - 0
     private DcMotor intake;
     private DcMotor transfer;
-    private Servo blockGate;
-    private Servo flowerMech;
-    double flowerMechDownPosition = 0.2;
-    double flowerMechUpPosition = 0.8;
+    public Servo blockGate;
+    public Servo flowerMech;
+    double flowerMechDownPosition = 0.66;
+    double flowerMechUpPosition = 0;
     public boolean flowerMechUp = false;
-    double blockPosition;
-    double openPosition;
+    double blockPosition = 0.65;
+    double openPosition = 0.85;
     private double intakeLeftUpPosition;
     private double intakeRightUpPosition;
     private double intakeLeftDownPosition;
@@ -26,7 +29,7 @@ public class Transfer {
     // intake, uptake speed constants
     TransferStates transferState = TransferStates.HOLD;
     final double INTAKE_SPEED = 1;
-    final double TRANSFER_FOR_INTAKE_SPEED = 0.6;
+    final double TRANSFER_FOR_INTAKE_SPEED = 0.5;
 
 
     public Transfer(HardwareMap hwMap){
@@ -87,6 +90,7 @@ public class Transfer {
                 break;
             case INTAKE:
 //                lowerIntake();
+                setCloseBlockGatePosition();
                 intake.setPower(INTAKE_SPEED);
 //                transfer.setPower(UPTAKE_BLOCK_SPEED);
                 transfer.setPower(TRANSFER_FOR_INTAKE_SPEED);
@@ -98,15 +102,6 @@ public class Transfer {
                  intake.setPower(INTAKE_SPEED);
                  transfer.setPower(INTAKE_SPEED);
                  break;
-        }
-        flowerMechUpdate();
-    }
-
-    public void flowerMechUpdate(){
-        if (flowerMechUp){
-            setFlowerMechUpPosition();
-        } else {
-            setFlowerMechDownPosition();
         }
     }
     public void setOpenBlockGatePosition(){

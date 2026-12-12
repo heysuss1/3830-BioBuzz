@@ -19,10 +19,12 @@ public class AimCalculator {
 
     public AimCalculator() {
         HIVE_LEG_X = 47.2;
+        // ritchie is so hot (like the temprature version)
         TARGET_X = 57.7;
         RIGHT_TARGET_Y = 55.0;
         LEFT_TARGET_Y = FIELD_LENGTH - RIGHT_TARGET_Y;
     }
+    // hey pookie wookie bear (peyton) - skylar
     public double RIGHT_HIVE_AIM_BOUNDARY(double x) {
         return -Math.tan(MAX_SHOOTING_ANGLE) * Math.abs(x-TARGET_X) + RIGHT_TARGET_Y;
     }

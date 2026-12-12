@@ -30,6 +30,7 @@ public class DiddyAuto extends LinearOpMode{
     PathState state = PathState.START;
     Timer fullAutoTimer;
     Fire fire;
+    // i love you bby ritchie <3 -mushwan
     Timer timer;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();

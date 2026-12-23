@@ -80,6 +80,8 @@ public class TurretServo {
 
     public void reZeroTurret(){
         encoderOffset = encoder.getCurrentPosition();
+        turretLayer = 0;
+        lockedTurretTarget = 0.0;
     }
 
     public void setPower(double power) {

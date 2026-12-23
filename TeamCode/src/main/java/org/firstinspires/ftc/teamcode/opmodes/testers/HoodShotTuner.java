@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 @TeleOp(name = "Hood / Shot Tuner", group = "Tuning")
 public class HoodShotTuner extends LinearOpMode {
     // hood
-    public static double hoodPos = 0.5;
+    public static double hoodPos = 0;
     public static double HOOD_MIN = 0.0;   // find the real mechanical limits, then copy into Hood
     public static double HOOD_MAX = 1.0;
     public static double HOOD_STEP = 0.02;
@@ -29,6 +29,7 @@ public class HoodShotTuner extends LinearOpMode {
     // flywheel (paste from Shooter Test)
     public static double kP = 0.003, kS = 0.068, kV = 0.0001745;
     public static double targetRPM = 3000;
+    public static double transfer_speed = 0.3;
     public static double RPM_STEP = 100;
 
     // field (Pedro coords, inches). Defaults = top red hive in FieldConstants
@@ -55,6 +56,7 @@ public class HoodShotTuner extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
+            transfer.TRANSFER_FOR_UPTAKE_SPEED = transfer_speed;
             // ---- inputs
             if (gamepad1.dpadUpWasPressed()) hoodPos += HOOD_STEP;
             if (gamepad1.dpadDownWasPressed()) hoodPos -= HOOD_STEP;
@@ -84,6 +86,7 @@ public class HoodShotTuner extends LinearOpMode {
             if (spin) flywheel.setTargetRPM(targetRPM);
             else flywheel.setTargetRPM(null);
             flywheel.updateFly();
+
 
             transfer.transferUpdate();
 

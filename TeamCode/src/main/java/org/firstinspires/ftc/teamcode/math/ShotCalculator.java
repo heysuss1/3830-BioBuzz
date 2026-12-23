@@ -94,7 +94,14 @@ public class ShotCalculator
         // I'd suggest a degree-2
         // meet 1: return 0.4447 * d * d - 15.16*d + 3147.72;
         // meet 2 old: return 1.8513 * d * d - 114.88236 * d + 5073.6896;
-        return -0.0312795*d*d*d+3.32811*d*d-96.08846*d+3989.91144;
+        // meet 2 take 2: return -0.0312795*d*d*d+3.32811*d*d-96.08846*d+3989.91144;
+        if (d < 29) { //new
+            return 4.16667*d*d - 187.5*d + 5233.33;
+        } else if (29 <= d && d <= 37) {
+            return 6.25*d + 3118.75;
+        } else {
+            return -2.64986*d*d + 249.37177*d - 2260.08;
+        }
     }
     private double pitchRegress(double d) { //returns the servo position
 

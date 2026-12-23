@@ -30,7 +30,7 @@ public class GateServoGetter extends LinearOpMode {
                 gateServoPosition -= step;
             }
 
-            robot.transfer.flowerMech.setPosition(gateServoPosition);
+            robot.transfer.blockGate.setPosition(gateServoPosition);
             telemetry.addData("Gate Servo Position", gateServoPosition);
             telemetry.update();
             waitForStart();

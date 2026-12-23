@@ -16,8 +16,8 @@ public class Transfer {
     double flowerMechDownPosition = 0.66;
     double flowerMechUpPosition = 0;
     public boolean flowerMechUp = false;
-    double blockPosition = 0.65;
-    double openPosition = 0.85;
+    double blockPosition = .46;
+    double openPosition = .66;
     private double intakeLeftUpPosition;
     private double intakeRightUpPosition;
     private double intakeLeftDownPosition;
@@ -30,6 +30,7 @@ public class Transfer {
     TransferStates transferState = TransferStates.HOLD;
     final double INTAKE_SPEED = 1;
     final double TRANSFER_FOR_INTAKE_SPEED = 0.5;
+    public double TRANSFER_FOR_UPTAKE_SPEED = .67;
 
 
     public Transfer(HardwareMap hwMap){
@@ -100,7 +101,7 @@ public class Transfer {
 //                 raiseIntake();
                  setOpenBlockGatePosition();
                  intake.setPower(INTAKE_SPEED);
-                 transfer.setPower(INTAKE_SPEED);
+                 transfer.setPower(TRANSFER_FOR_UPTAKE_SPEED);
                  break;
         }
     }

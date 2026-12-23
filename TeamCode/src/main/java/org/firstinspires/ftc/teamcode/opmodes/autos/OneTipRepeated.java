@@ -36,7 +36,7 @@ public class OneTipRepeated extends LinearOpMode{
         private final Pose start = poseFactory.of(52.8, 8.2, 90);
         private final Pose loadingZonePoint = poseFactory.of(9.52, 7.68, 180);
 //        private final Pose start_2 = poseFactory.of(56.648, 7.6757, 179.9487);
-            private final Pose parkPoint = poseFactory.of(9.63, 92.54, 90);
+            private final Pose parkPoint = poseFactory.of(12, 92.54, 90);
         private final Pose parkPointControl = poseFactory.of(9.4716, 20.3571, 90);
 
         public Path toLoadingZone() {
@@ -48,7 +48,7 @@ public class OneTipRepeated extends LinearOpMode{
         }
 
         public Path toPark() {
-            return Paths.curve(start, parkPointControl, parkPoint).constant(90);
+            return Paths.curve(start, parkPointControl, parkPoint).constant(Math.toRadians(0));
         }
         public void setState(PathState state){
             this.state = state;
@@ -99,6 +99,7 @@ public class OneTipRepeated extends LinearOpMode{
     }
 
     public void runOpMode(){
+            Robot.autoHasRan = false;
             robot = new Robot(hardwareMap, telemetry);
             fire = new Fire(robot);
             robot.follower.setPose(start);
@@ -117,8 +118,9 @@ public class OneTipRepeated extends LinearOpMode{
 
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
+                telemetry.addData("Current turret pose", Math.toRadians(robot.turret.getTurretRadians()));
                 telemetry.update();
-                robot.flywheel.setTargetRPM(3600.0);
+                robot.flywheel.setTargetRPM(3570.0);
                 robot.turret.calcTurretTarget(
                         robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                         robot.follower.pose().heading()

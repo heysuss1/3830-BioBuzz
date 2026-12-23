@@ -30,7 +30,7 @@ public class Robot {
     public final Follower follower;
 
     public AimCalculator aimCalc;
-    public double speed = 0.8;
+    public double speed = .5;
     public static double turretPosition = 0;
     public enum Team {RED, BLUE}
     Team team = Team.RED;

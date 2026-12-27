@@ -12,12 +12,8 @@ public class Fire {
     private final Robot robot;
     private final ElapsedTime timer = new ElapsedTime();
     private final ElapsedTime totalTimer = new ElapsedTime();
-    private final double SHOT_TIME = 10;
-    private final double TIME_TO_SHOOT = 0.135;
-    private final double SHOT_DELAY = 0.3;
-    private final double MAX_DELAY = 0.6;
-    public static double shotCount = 0;
-    enum FireStates{START, FEED, DELAY, DONE}
+    private final double SHOT_TIME = 2.5;
+    public enum FireStates{START, FEED, DELAY, DONE}
     FireStates fireState = FireStates.DONE;
     public FireStates getFireState(){
         return fireState;
@@ -42,32 +38,20 @@ public class Fire {
     public void update(){
         switch(fireState) {
             case START:
-                shotCount = 0;
                 if (robot.allSystemsReady() || (timer.seconds() > 2)) {
                     setFireState(FireStates.FEED);
                 }
                 break;
             case FEED:
-                robot.transfer.setUptakeMode();
-                if (timer.seconds() >= TIME_TO_SHOOT){
-                    shotCount += 1;
-                    robot.transfer.setHoldMode();
-                    robot.transfer.setCloseBlockGatePosition();
-                    if (shotCount >= 4){
-                        setFireState(FireStates.DONE);
-                    } else {
-                        setFireState(FireStates.DELAY);
-                    }
+                if (robot.turret.getTurretRadians() > 0){
+                    robot.transfer.setUptakeMode(true);
+                } else{
+                    robot.transfer.setUptakeMode(false);
                 }
-                if (totalTimer.seconds() > SHOT_TIME) {
+                if (timer.seconds() > SHOT_TIME) {
                     end(false);
                     setFireState(FireStates.DONE);
                     robot.flywheel.setTargetRPM(null);
-                }
-                break;
-            case DELAY:
-                if (robot.flywheel.isAtTarget() && (timer.seconds() > SHOT_DELAY || timer.seconds() > MAX_DELAY)){
-                    setFireState(FireStates.FEED);
                 }
                 break;
             case DONE:

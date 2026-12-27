@@ -76,7 +76,7 @@ public class Flywheel {
         return Math.abs(getRPM() - targetRPM) < TOLERANCE;
     }
 
-    private double getVoltage() {
+    public double getVoltage() {
         if (voltageTimer.milliseconds() > 500) {   // refresh twice a second
             cachedVoltage = voltageSensor.getVoltage();
             voltageTimer.reset();

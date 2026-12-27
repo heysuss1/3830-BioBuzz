@@ -46,7 +46,7 @@ public class ScrimBotTele extends LinearOpMode {
             } else if (gamepad1.xWasPressed()){
                 robot.transfer.setHoldMode();
             } else if (gamepad1.rightTriggerWasPressed()){
-                robot.transfer.setUptakeMode();
+                robot.transfer.setUptakeMode(true);
             }
 
             if (gamepad1.dpadUpWasPressed()){

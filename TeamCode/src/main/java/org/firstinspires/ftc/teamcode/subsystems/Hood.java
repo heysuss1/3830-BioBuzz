@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 
 public class Hood {
     private Telemetry telemetry;
-    private final Servo pitchServo;
+    public final Servo pitchServo;
     private static final double TOLERANCE = 0.1;
 //    private final AnalogInput pitchEncoder;
 

@@ -38,6 +38,8 @@ public class TeleOp extends LinearOpMode {
     ElapsedTime loopTimer = new ElapsedTime();
     //Placeholder before runner is created:
     Fire fire;
+
+    boolean transferActive = false;
     boolean autoShoot = true;
 
 
@@ -112,12 +114,21 @@ public class TeleOp extends LinearOpMode {
             if (gamepad2.rightTriggerWasPressed()){
                 robot.turret.reZeroTurret();
             }
-            if (gamepad1.rightBumperWasPressed()){
+            if (gamepad1.right_bumper){
                 robot.transfer.setIntakeMode();
-            } else if (gamepad1.circleWasPressed()){
+                transferActive = true;
+            }
+            if (gamepad1.rightBumperWasReleased()){
+                transferActive = false;
+            }
+            if (gamepad1.circleWasPressed()){
+                transferActive = true;
                 robot.transfer.setEmptyMode();
-            } else if (gamepad1.xWasPressed()){
-                robot.transfer.setHoldMode();
+            } if (gamepad1.xWasPressed()){
+                transferActive = false;
+            }
+            if (!transferActive){
+                    robot.transfer.setHoldMode();
             }
 
             if(gamepad1.leftTriggerWasPressed()){
@@ -200,7 +211,6 @@ public class TeleOp extends LinearOpMode {
                 telemetry.addData("pitch", robot.shotCalc.getPitch());
                 telemetry.addData("Power that the turret is getting", robot.turret.getPower());
                 telemetry.addData("Fire State", fire.getFireState());
-                telemetry.addData("Shot count", Fire.shotCount);
             }
 
             telemetry.addData("distance to goal", robot.shotCalc.getDistance());

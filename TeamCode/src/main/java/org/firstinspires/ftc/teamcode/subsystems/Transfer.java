@@ -16,8 +16,9 @@ public class Transfer {
     double flowerMechDownPosition = 0.66;
     double flowerMechUpPosition = 0;
     public boolean flowerMechUp = false;
-    double blockPosition = .46;
-    double openPosition = .66;
+    double blockPosition = .835;
+    double leftOpenPosition = 1;
+    double rightOpenPosition = .635;
     private double intakeLeftUpPosition;
     private double intakeRightUpPosition;
     private double intakeLeftDownPosition;
@@ -30,7 +31,7 @@ public class Transfer {
     TransferStates transferState = TransferStates.HOLD;
     final double INTAKE_SPEED = 1;
     final double TRANSFER_FOR_INTAKE_SPEED = 0.5;
-    public double TRANSFER_FOR_UPTAKE_SPEED = .67;
+    public double TRANSFER_FOR_UPTAKE_SPEED = .65;
 
 
     public Transfer(HardwareMap hwMap){
@@ -99,15 +100,16 @@ public class Transfer {
 
             case UPTAKE:
 //                 raiseIntake();
-                 setOpenBlockGatePosition();
+                 setOpenBlockGatePositionLeft();
                  intake.setPower(INTAKE_SPEED);
                  transfer.setPower(TRANSFER_FOR_UPTAKE_SPEED);
                  break;
         }
     }
-    public void setOpenBlockGatePosition(){
-        blockGate.setPosition(openPosition);
+    public void setOpenBlockGatePositionLeft(){
+        blockGate.setPosition(leftOpenPosition);
     }
+    public void setOpenBlockGatePositionRight(){blockGate.setPosition(rightOpenPosition);}
     public void setCloseBlockGatePosition(){
         blockGate.setPosition(blockPosition);
     }
@@ -127,8 +129,17 @@ public class Transfer {
     public void setEmptyMode(){
         setTransferState(TransferStates.EMPTY);
     }
-    public void setUptakeMode(){
+    public void setUptakeMode(boolean isLeft){
+        if (isLeft) setOpenBlockGatePositionLeft();
+        else {
+            setOpenBlockGatePositionRight();
+        }
         setTransferState(TransferStates.UPTAKE);
     }
+
+    public void setBlock(){
+
+    }
+
 
 }

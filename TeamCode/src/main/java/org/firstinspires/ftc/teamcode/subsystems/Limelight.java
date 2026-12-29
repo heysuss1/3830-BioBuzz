@@ -17,6 +17,7 @@ public class Limelight {
     private Telemetry telemetry;
     private Follower follower;
     private Limelight3A limelight;
+    public boolean hiveIsDown = false;
 
     private static final double LIMELIGHT_HEIGHT = 8.0; //inches ACTUALLY MEASURE THIS
     private static final double LIMELIGHT_FORWARD_OFFSET = 4.0; //inches ACTUALLY MEASURE THIS TOO
@@ -42,8 +43,12 @@ public class Limelight {
                 telemetry.addData("ty", ty);
                 telemetry.addData("ta", ta);
                 //telemetry.addData("Botpose", botpose.toString());
+                hiveIsDown = false;
+            } else {
+                hiveIsDown = true;
             }
         }
+
     }
 
     public Pose getTargetPose() {
@@ -65,5 +70,10 @@ public class Limelight {
 
         return new Pose(targetX, targetY);
     }
+
+    public boolean isHiveDown(){
+        return hiveIsDown;
+    }
+
 
 }

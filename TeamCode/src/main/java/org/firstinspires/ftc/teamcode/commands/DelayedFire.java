@@ -13,11 +13,11 @@ public class DelayedFire {
     private final ElapsedTime timer = new ElapsedTime();
     private final ElapsedTime totalTimer = new ElapsedTime();
     private final double SHOT_TIME = 10;
-    private final double TIME_TO_SHOOT = 0.135;
+    private final double TIME_TO_SHOOT = .115;
     private final double SHOT_DELAY = 0.3;
     private final double MAX_DELAY = 0.6;
     public static double shotCount = 0;
-    enum FireStates{START, FEED, DELAY, DONE}
+    public enum FireStates{START, FEED, DELAY, DONE}
     FireStates fireState = FireStates.DONE;
     public FireStates getFireState(){
         return fireState;
@@ -48,7 +48,7 @@ public class DelayedFire {
                 }
                 break;
             case FEED:
-                robot.transfer.setUptakeMode(true);
+                robot.transfer.setUptakeMode(false);
                 if (timer.seconds() >= TIME_TO_SHOOT){
                     shotCount += 1;
                     robot.transfer.setHoldMode();

@@ -58,7 +58,7 @@ public class TeleOp extends LinearOpMode {
         robot = new Robot(hardwareMap, telemetry);
         fire = new Fire(robot);
 
-        kP = 1.5;
+        kP = .68;
 
         Robot.Team team = Robot.Team.RED;
 

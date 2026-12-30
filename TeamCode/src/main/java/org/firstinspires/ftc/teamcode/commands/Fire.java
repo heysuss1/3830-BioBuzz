@@ -43,7 +43,7 @@ public class Fire {
                 }
                 break;
             case FEED:
-                if (robot.turret.getTurretRadians() > 0){
+                if (robot.turret.getTurretRadians() < 0){
                     robot.transfer.setUptakeMode(true);
                 } else{
                     robot.transfer.setUptakeMode(false);

@@ -100,7 +100,6 @@ public class Transfer {
 
             case UPTAKE:
 //                 raiseIntake();
-                 setOpenBlockGatePositionLeft();
                  intake.setPower(INTAKE_SPEED);
                  transfer.setPower(TRANSFER_FOR_UPTAKE_SPEED);
                  break;

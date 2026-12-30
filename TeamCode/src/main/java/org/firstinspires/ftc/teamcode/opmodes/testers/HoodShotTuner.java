@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.commands.DelayedFire;
 import org.firstinspires.ftc.teamcode.commands.Fire;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
@@ -36,7 +37,7 @@ public class HoodShotTuner extends LinearOpMode {
     // flywheel (paste from Shooter Test)
     public static double kP = 0.003, kS = 0.049, kV = 0.000162;
     public static double targetRPM = 3600;
-    public static double transfer_speed = 0.3;
+    public static double transfer_speed = .65;
     public static double RPM_STEP = 100;
 
     // field (Pedro coords, inches). Defaults = top red hive in FieldConstants

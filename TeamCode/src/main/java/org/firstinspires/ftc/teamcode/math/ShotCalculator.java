@@ -95,22 +95,33 @@ public class ShotCalculator
         // meet 1: return 0.4447 * d * d - 15.16*d + 3147.72;
         // meet 2 old: return 1.8513 * d * d - 114.88236 * d + 5073.6896;
         // meet 2 take 2: return -0.0312795*d*d*d+3.32811*d*d-96.08846*d+3989.91144;
-        if (d < 29) { //new
+        /* old new meet 2 if (d < 29) { //new
             return 4.16667*d*d - 187.5*d + 5233.33;
         } else if (29 <= d && d <= 37) {
             return 6.25*d + 3118.75;
         } else {
             return -2.64986*d*d + 249.37177*d - 2260.08;
         }
+         */
+        return 12.92832*d+2884.55711;
     }
     private double pitchRegress(double d) { //returns the servo position
 
         // I'd suggest a degree-2
         //meet 1: return -0.2182 * Math.atan(1.03464 * d - 22.63423) + 0.32795;
+        /*
         if (d <= 29) {
             return Range.clip(-0.0893443*d + 2.57049, 0, 1);
         } else {
             return 0;
+        }
+         */
+        if (d >= 34){
+            return 0;
+        } else if ((d<34)&&(d>28)){
+            return 0.1;
+        } else {
+            return Range.clip(0.00223214*(d*d)-0.149643*d+2.58429,0,1);
         }
     }
 

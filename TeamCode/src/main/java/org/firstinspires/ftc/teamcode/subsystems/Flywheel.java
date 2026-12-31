@@ -12,7 +12,8 @@ public class Flywheel {
 //    private final DcMotorEx secondaryFlyMotor;
 
     private final ElapsedTime timer;
-    private double kP = 0.0025; double kV = 0.000162; double kI = 0; double kS = 0.049; double kD = 0.000001;
+    private double kP = 0.003
+            ; double kV = 0.00017; double kI = 0; double kS = 0.049; double kD = 0.000001;
     private final PIDFF pidff = new PIDFF(kP,0,0,kS,kV,0,0);
     private Double targetRPM = null;
     private double lastTime;

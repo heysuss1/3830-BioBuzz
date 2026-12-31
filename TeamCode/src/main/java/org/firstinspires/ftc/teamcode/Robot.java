@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.math.ShotCalculator;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
+import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.TurretServo;
 
@@ -28,6 +29,7 @@ public class Robot {
     public final TurretServo turret;
     public final Transfer transfer;
     public final Follower follower;
+    public final Limelight limelight;
 
     public AimCalculator aimCalc;
     public double speed = .5;
@@ -49,6 +51,7 @@ public class Robot {
         turret = new TurretServo(hwMap, telemetry);
 
         transfer = new Transfer(hwMap);
+        limelight = new Limelight(hwMap, telemetry, follower);
         allHubs = hwMap.getAll(LynxModule.class);
         shotCalc = new ShotCalculator();
     }

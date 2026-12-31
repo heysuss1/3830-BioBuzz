@@ -43,6 +43,7 @@ public class TwoTipAuto extends LinearOpMode {
     private final Pose parkingPose = poseFactory.of(12.04, 120.8421, 14.3937);
 
 
+
         public Path toLoadingZone() {
             return Paths.line(start, loadingZonePoint).linear(start, loadingZonePoint,0.4);
         }
@@ -77,9 +78,13 @@ public class TwoTipAuto extends LinearOpMode {
                 robot.transfer.setFlowerMechUpPosition();
                 //If the robot is done moving, (so it was either never moving or is that the end of its path),
                 //then start shooting.
-                if (!robot.follower.isBusy()){
+                if (!robot.follower.isBusy() && shotCount != 1){
                     fire.start();
                     setState(PathState.SHOOTING);
+                } else{
+                    robot.follower.follow(toFlower1());
+                    //TODO: fix it
+//                    setState();
                 }
                 break;
             case SHOOTING:
@@ -161,6 +166,7 @@ public class TwoTipAuto extends LinearOpMode {
 
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
+                telemetry.addData("Is the hive down", robot.limelight.isHiveDown());
                 telemetry.update();
                 robot.flywheel.setTargetRPM(3580.0);
                 robot.turret.calcTurretTarget(

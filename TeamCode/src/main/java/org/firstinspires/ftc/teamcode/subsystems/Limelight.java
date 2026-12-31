@@ -22,9 +22,10 @@ public class Limelight {
     private static final double LIMELIGHT_HEIGHT = 8.0; //inches ACTUALLY MEASURE THIS
     private static final double LIMELIGHT_FORWARD_OFFSET = 4.0; //inches ACTUALLY MEASURE THIS TOO
     //ACUTALLY ACCOUNT FOR THIS
-    private double tx, ty, ta;
+    private double tx, ty, ta, tv;
     public Limelight(HardwareMap hwMap, Telemetry telemetry, Follower follower) {
         limelight = hwMap.get(Limelight3A.class, "limelight");
+        this.telemetry = telemetry;
         telemetry.setMsTransmissionInterval(11);
         limelight.pipelineSwitch(0);
         limelight.start();
@@ -37,18 +38,21 @@ public class Limelight {
                 tx = result.getTx();
                 ty = result.getTy();
                 ta = result.getTa();
-
                 //Pose3D botpose = result.getBotpose();
                 telemetry.addData("tx", tx);
                 telemetry.addData("ty", ty);
                 telemetry.addData("ta", ta);
+//                telemetry.addData("tv", tv);
                 //telemetry.addData("Botpose", botpose.toString());
+//                if(tv != 1)
                 hiveIsDown = false;
-            } else {
+
+
+            }else {
                 hiveIsDown = true;
             }
+            telemetry.addData("is the result valid?", result.isValid());
         }
-
     }
 
     public Pose getTargetPose() {

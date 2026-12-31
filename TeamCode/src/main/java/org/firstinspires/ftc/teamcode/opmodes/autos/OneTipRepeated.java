@@ -112,15 +112,18 @@ public class OneTipRepeated extends LinearOpMode{
 
 
                 fire.update();
-                pathUpdate();
+//                pathUpdate();
+                robot.limelight.update();
+                telemetry.addData("test!", "e");
                 telemetry.addData("Auto State", state);
                 telemetry.addData("Fire State", fire.getFireState());
 
                 telemetry.addData("Position", robot.follower.pose());
                 telemetry.addData("Shot Count", shotCount);
                 telemetry.addData("Current turret pose", Math.toRadians(robot.turret.getTurretRadians()));
+                telemetry.addData("Is the hive down", robot.limelight.isHiveDown());
                 telemetry.update();
-                robot.flywheel.setTargetRPM(3570.0);
+                robot.flywheel.setTargetRPM(3480.0);
                 robot.turret.calcTurretTarget(
                         robot.aimCalc.calcRawTargetYaw(robot.follower.pose()),
                         robot.follower.pose().heading()

@@ -100,7 +100,7 @@ public class Transfer {
 
             case UPTAKE:
 //                 raiseIntake();
-                 intake.setPower(INTAKE_SPEED);
+                 intake.setPower(.5);
                  transfer.setPower(TRANSFER_FOR_UPTAKE_SPEED);
                  break;
         }
